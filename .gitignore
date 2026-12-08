@@ -1,2 +1,10 @@
+
+# Archivos con credenciales sensibles
+config.properties
+**/config.properties
+
+# Carpetas de compilación de NetBeans
+/build/
 /dist/
 **/.DS_Store
+/nbproject/private/

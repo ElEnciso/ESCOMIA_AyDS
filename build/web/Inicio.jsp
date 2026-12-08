@@ -10,7 +10,7 @@
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Hospital Sepa-la-bola</title>
+        <title>Hospital MEDAL</title>
         <link rel="stylesheet" href="css/estilos.css">
         <link rel="icon" href="img/sepa.png?v=2"/>
     </head>
@@ -21,7 +21,7 @@
         
         <main class="container">
             <div class="tittle">
-                <h2 class="section-title">Hospital Sepa-la-bola</h2>
+                <h2 class="section-title">Hospital MEDAL</h2>
                 <ul class="func">
                     <li><a href="#servicios">Servicios</a></li>
                     <li><a href="#especialidades">Especialidades</a></li>
@@ -68,8 +68,8 @@
                 <h2>Sobre Nosotros</h2>
                 <h3>Visión</h3>
                 <p>
-                    En el <strong>Hospital Sepa-la-bola</strong>, nos comprometemos a brindar atención médica de la más alta calidad. 
-                    Aunque nuestro nombre diga lo contrario, contamos con tecnología de punta, quirófanos completamente equipados y un 
+                    En el <strong>Hospital MEDAL</strong>, nos comprometemos a brindar atención médica de la más alta calidad. 
+                    Contamos con tecnología de punta, quirófanos completamente equipados y un laboratorio especializado para cualquier incidente.
                     Estamos abiertos las 24 horas del día, los 365 días del año.
                 </p>
                 <h3>Mision</h3>

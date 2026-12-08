@@ -1,0 +1,4 @@
+gemini.api.key=
+db.user=root
+db.password=root
+db.url=jdbc:mysql://localhost:3306/hospital_citas?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
