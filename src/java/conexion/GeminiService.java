@@ -22,7 +22,7 @@ public class GeminiService {
     private static final String ENDPOINT =
             "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=";
 
-    private static final ExecutorService COLA_IA = Executors.newFixedThreadPool(2);
+    private static final ExecutorService COLA_IA = Executors.newFixedThreadPool(1);
     private static final HttpClient HTTP = HttpClient.newBuilder()
             .connectTimeout(Duration.ofSeconds(10))
             .build();
@@ -137,31 +137,44 @@ public class GeminiService {
         if (API_KEY == null || API_KEY.isEmpty() || API_KEY.startsWith("PON_AQUI") || "TU_API_KEY_DE_GEMINI".equals(API_KEY)) {
             return null;
         }
-        try {
-            String escaped = prompt
-                    .replace("\\", "\\\\")
-                    .replace("\"", "\\\"")
-                    .replace("\n", "\\n")
-                    .replace("\r", "");
 
-            String jsonBody = "{\"contents\":[{\"parts\":[{\"text\":\"" + escaped + "\"}]}]," +
-                  "\"generationConfig\":{\"maxOutputTokens\":300,\"temperature\":0.3}}";
+        String escaped = prompt
+                .replace("\\", "\\\\")
+                .replace("\"", "\\\"")
+                .replace("\n", "\\n")
+                .replace("\r", "");
 
-            HttpRequest request = HttpRequest.newBuilder()
-                    .uri(URI.create(ENDPOINT + API_KEY))
-                    .timeout(Duration.ofSeconds(15))
-                    .header("Content-Type", "application/json")
-                    .POST(HttpRequest.BodyPublishers.ofString(jsonBody, StandardCharsets.UTF_8))
-                    .build();
+        String jsonBody = "{\"contents\":[{\"parts\":[{\"text\":\"" + escaped + "\"}]}]," +
+              "\"generationConfig\":{\"maxOutputTokens\":3000,\"temperature\":0.3}}";
 
-            HttpResponse<String> response = HTTP.send(request, HttpResponse.BodyHandlers.ofString());
-            if (response.statusCode() == 200) {
-                return extraerTextoJsonGemini(response.body());
-            } else {
-                System.err.println("[GeminiService] HTTP " + response.statusCode() + ": " + response.body());
+        for (int intento = 1; intento <= 3; intento++) {
+            try {
+                HttpRequest request = HttpRequest.newBuilder()
+                        .uri(URI.create(ENDPOINT + API_KEY))
+                        .timeout(Duration.ofSeconds(20))
+                        .header("Content-Type", "application/json")
+                        .POST(HttpRequest.BodyPublishers.ofString(jsonBody, StandardCharsets.UTF_8))
+                        .build();
+
+                HttpResponse<String> response = HTTP.send(request, HttpResponse.BodyHandlers.ofString());
+                int status = response.statusCode();
+
+                if (status == 200) {
+                    return extraerTextoJsonGemini(response.body());
+                } else if ((status == 503 || status == 429) && intento < 3) {
+                    System.err.println("[GeminiService] HTTP " + status + " en intento " + intento + ", reintentando en 2s...");
+                    Thread.sleep(2000L * intento);
+                } else {
+                    System.err.println("[GeminiService] HTTP " + status + ": " + response.body());
+                    return null;
+                }
+            } catch (InterruptedException ie) {
+                Thread.currentThread().interrupt();
+                return null;
+            } catch (Exception e) {
+                System.err.println("[GeminiService] Fallo HTTP con API Gemini (intento " + intento + "): " + e.getMessage());
+                if (intento == 3) return null;
             }
-        } catch (Exception e) {
-            System.err.println("[GeminiService] Fallo HTTP con API Gemini: " + e.getMessage());
         }
         return null;
     }
