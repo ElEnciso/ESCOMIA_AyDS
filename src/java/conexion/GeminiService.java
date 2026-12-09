@@ -20,7 +20,7 @@ public class GeminiService {
     private static final String API_KEY = cargarApiKey();
 
     private static final String ENDPOINT =
-            "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=";
+            "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=";
 
     private static final ExecutorService COLA_IA = Executors.newFixedThreadPool(2);
     private static final HttpClient HTTP = HttpClient.newBuilder()
@@ -53,6 +53,7 @@ public class GeminiService {
     private static void procesarResenaEnSegundoPlano(int idResena, int idMedico, int idHospital) {
         Base bd = new Base();
         try {
+            System.out.println("[GeminiService] Iniciando análisis para reseña #" + idResena + " | Key cargada: " + (!API_KEY.isEmpty()));
             bd.conectar();
 
             PreparedStatement psRes = bd.preparar("SELECT comentario, calificacion FROM Resena WHERE idResena = ?");
@@ -143,7 +144,8 @@ public class GeminiService {
                     .replace("\n", "\\n")
                     .replace("\r", "");
 
-            String jsonBody = "{\"contents\":[{\"parts\":[{\"text\":\"" + escaped + "\"}]}]}";
+            String jsonBody = "{\"contents\":[{\"parts\":[{\"text\":\"" + escaped + "\"}]}]," +
+                  "\"generationConfig\":{\"maxOutputTokens\":300,\"temperature\":0.3}}";
 
             HttpRequest request = HttpRequest.newBuilder()
                     .uri(URI.create(ENDPOINT + API_KEY))
@@ -155,6 +157,8 @@ public class GeminiService {
             HttpResponse<String> response = HTTP.send(request, HttpResponse.BodyHandlers.ofString());
             if (response.statusCode() == 200) {
                 return extraerTextoJsonGemini(response.body());
+            } else {
+                System.err.println("[GeminiService] HTTP " + response.statusCode() + ": " + response.body());
             }
         } catch (Exception e) {
             System.err.println("[GeminiService] Fallo HTTP con API Gemini: " + e.getMessage());

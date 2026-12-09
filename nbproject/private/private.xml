@@ -3,24 +3,10 @@
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-            <file>file:/Users/elencios/Proyectos_Web/Proyecto/Cita_Hospitales/web/Gestion_medico.jsp</file>
-            <file>file:/Users/elencios/Proyectos_Web/Proyecto/Cita_Hospitales/web/ejemplo.jsp</file>
-            <file>file:/Users/elencios/Proyectos_Web/Proyecto/Cita_Hospitales/web/css/estilos.css</file>
-            <file>file:/Users/elencios/Proyectos_Web/Proyecto/Cita_Hospitales/web/navbar.jsp</file>
-            <file>file:/Users/elencios/Proyectos_Web/Proyecto/Cita_Hospitales/web/Inicio.jsp</file>
-            <file>file:/Users/elencios/Proyectos_Web/Proyecto/Cita_Hospitales/web/index.html</file>
-            <file>file:/Users/elencios/Proyectos_Web/Proyecto/Cita_Hospitales/src/java/conexion/Base.java</file>
-            <file>file:/Users/elencios/Proyectos_Web/Proyecto/Cita_Hospitales/web/medicos.jsp</file>
-            <file>file:/Users/elencios/Proyectos_Web/Proyecto/Cita_Hospitales/web/registro.jsp</file>
-            <file>file:/Users/elencios/Proyectos_Web/Proyecto/Cita_Hospitales/web/admin_panel.jsp</file>
-            <file>file:/Users/elencios/Proyectos_Web/Proyecto/Cita_Hospitales/web/cita_medico.jsp</file>
-            <file>file:/Users/elencios/Proyectos_Web/Proyecto/Cita_Hospitales/web/hospitales.jsp</file>
-            <file>file:/Users/elencios/Proyectos_Web/Proyecto/Cita_Hospitales/web/agenda_medico.jsp</file>
-            <file>file:/Users/elencios/Proyectos_Web/Proyecto/Cita_Hospitales/web/comprobante_cita.jsp</file>
-            <file>file:/Users/elencios/Proyectos_Web/Proyecto/Cita_Hospitales/web/mis_citas.jsp</file>
-            <file>file:/Users/elencios/Proyectos_Web/Proyecto/Cita_Hospitales/src/java/conexion/GeminiService.java</file>
-            <file>file:/Users/elencios/Proyectos_Web/Proyecto/Cita_Hospitales/web/publicar_resena.jsp</file>
+            <file>file:/Users/elencios/Proyectos_Web/Proyecto/Cita_Hospitales/web/citas_medico.jsp</file>
             <file>file:/Users/elencios/Proyectos_Web/Proyecto/Cita_Hospitales/web/resenas.jsp</file>
+            <file>file:/Users/elencios/Proyectos_Web/Proyecto/Cita_Hospitales/src/java/conexion/SeguridadUtil.java</file>
+            <file>file:/Users/elencios/Proyectos_Web/Proyecto/Cita_Hospitales/src/java/conexion/GeminiService.java</file>
         </group>
     </open-files>
 </project-private>

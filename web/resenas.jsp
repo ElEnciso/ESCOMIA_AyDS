@@ -110,7 +110,7 @@
                 <%-- Resumen ejecutivo generado por IA (Ext 3: si no existe, no bloquea) --%>
                 <% if (resumenIA != null && !resumenIA.trim().isEmpty()) { %>
                     <div class="resumen-ia-box">
-                        <h3>Resumen Ejecutivo Generado por IA (Gemini)</h3>
+                        <h3>Resumen Ejecutivo Generado por IA</h3>
                         <p style="margin:0; color:#0f172a;"><%= resumenIA %></p>
                     </div>
                 <% } %>
