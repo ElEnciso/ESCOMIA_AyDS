@@ -22,6 +22,17 @@ public class Base {
         this.driverClassName = "com.mysql.cj.jdbc.Driver";
         String defaultUrl = "jdbc:mysql://localhost:3306/hospital_citas?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true";
 
+        String envUrl = System.getenv("DB_URL");
+        String envUser = System.getenv("DB_USER");
+        String envPass = System.getenv("DB_PASS");
+
+        if (envUrl != null && !envUrl.trim().isEmpty()) {
+            this.urlBD = envUrl.trim();
+            this.usrBD = (envUser != null && !envUser.trim().isEmpty()) ? envUser.trim() : "root";
+            this.passBD = (envPass != null) ? envPass.trim() : "root";
+            return;
+        }
+
         try (InputStream in = Base.class.getClassLoader().getResourceAsStream("config.properties")) {
             if (in != null) {
                 Properties props = new Properties();
