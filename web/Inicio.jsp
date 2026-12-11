@@ -68,7 +68,7 @@
                 <h2>Sobre Nosotros</h2>
                 <h3>Visión</h3>
                 <p>
-                    En el <strong>Hospital MEDAL</strong>, nos comprometemos a brindar atención médica de la más alta calidad. 
+                    En el <strong>MEDAL Health</strong>, nos comprometemos a brindar atención médica de la más alta calidad. 
                     Contamos con tecnología de punta, quirófanos completamente equipados y un laboratorio especializado para cualquier incidente.
                     Estamos abiertos las 24 horas del día, los 365 días del año.
                 </p>
