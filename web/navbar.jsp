@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="css/navbar.css">
 <nav class="navbar-hospital">
     <a href="Inicio.jsp" class="navbar-brand">
-        Hospital <span>MEDAL</span>
+        MEDAL Health
     </a>
     <ul class="navbar-menu">
         <li><a href="Inicio.jsp#servicios">Servicios</a></li>

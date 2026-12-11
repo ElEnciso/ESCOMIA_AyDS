@@ -10,7 +10,7 @@
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Hospital MEDAL</title>
+        <title>MEDAL Health</title>
         <link rel="stylesheet" href="css/estilos.css">
         <link rel="icon" href="img/sepa.png?v=2"/>
     </head>
@@ -21,7 +21,7 @@
         
         <main class="container">
             <div class="tittle">
-                <h2 class="section-title">Hospital MEDAL</h2>
+                <h2 class="section-title">MEDAL Health</h2>
                 <ul class="func">
                     <li><a href="#servicios">Servicios</a></li>
                     <li><a href="#especialidades">Especialidades</a></li>
